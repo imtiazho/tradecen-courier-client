@@ -13,7 +13,7 @@ This sibling backend is not uniformly hardened: `riders.js` has many handlers wi
 
 ## API contract inventory
 
-In this section, “secure client” means `useAxiosSecure()` (base URL `http://localhost:5000`, Authorization header intended). Response structures come from actual server handlers; error shapes are inconsistent among routes.
+In this section, “secure client” means `useAxiosSecure()` (base URL `https://tradecen-courier-server.onrender.com`, Authorization header intended). Response structures come from actual server handlers; error shapes are inconsistent among routes.
 
 | Frontend request(s) | Request contract / auth | Backend response and compatibility |
 |---|---|---|
@@ -68,7 +68,7 @@ In this section, “secure client” means `useAxiosSecure()` (base URL `http://
 ### Low
 
 14. **Extra email query parameter on parcel deletion** — `AllParcelsMerchant.jsx` sends `?email=` although ownership is established from token and DB parcel. It is ignored server-side and should be removed for contract clarity.
-15. **API host is hardcoded to localhost** — secure client and direct requests use `http://localhost:5000`, preventing deployment from honoring environment-specific API origin and causing production contract failures. Use a Vite environment base URL consistently.
+15. **API host is hardcoded to localhost** — secure client and direct requests use `https://tradecen-courier-server.onrender.com`, preventing deployment from honoring environment-specific API origin and causing production contract failures. Use a Vite environment base URL consistently.
 
 ## React Query/state synchronization
 
